@@ -1,0 +1,55 @@
+import React, { useState } from "react";
+
+export default function Home() {
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    service: "",
+    details: "",
+  });
+
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const message = `Hello, my name is ${form.name}. I need ${form.service}. Details: ${form.details}. You can reach me at ${form.phone}`;
+    window.open(`https://wa.me/16822480210?text=${encodeURIComponent(message)}`);
+  };
+
+  return (
+    <div style={{ fontFamily: "Arial", padding: 20 }}>
+      <h1>Reliance Cleaners LLC</h1>
+      <p>Residential & Commercial Cleaning Across the U.S.</p>
+
+      <h2>Services</h2>
+      <ul>
+        <li>Apartments & Homes</li>
+        <li>Commercial Cleaning</li>
+        <li>Subcontracting</li>
+      </ul>
+
+      <h2>Request a Quote</h2>
+      <form onSubmit={handleSubmit}>
+        <input name="name" placeholder="Name" onChange={handleChange} required /><br/><br/>
+        <input name="phone" placeholder="Phone" onChange={handleChange} required /><br/><br/>
+        <select name="service" onChange={handleChange} required>
+          <option value="">Select Service</option>
+          <option>Apartment Cleaning</option>
+          <option>Home Cleaning</option>
+          <option>Commercial Cleaning</option>
+        </select><br/><br/>
+        <textarea name="details" placeholder="Job details" onChange={handleChange} /><br/><br/>
+        <button type="submit">Send via WhatsApp</button>
+      </form>
+
+      <h2>Subcontractors</h2>
+      <a href="https://form.jotform.com/260584083951058" target="_blank">
+        Apply Here
+      </a>
+
+      <h2>Contact</h2>
+      <p>+1 (682) 248-0210</p>
+    </div>
+  );
+}
